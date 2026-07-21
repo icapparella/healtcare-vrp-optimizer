@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_792d12d3192a9d42cba5f760c3d8b5f0 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 9999;
+                background: white; padding: 12px 14px; border: 2px solid #444;
+                border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+                font-family: sans-serif; font-size: 12px; line-height: 1.7;">
+      <b style="font-size:13px;">Tipo de atendimento</b><br>
+      <span style="color:red; font-size:18px;">●</span> Emergência obstétrica<br>
+      <span style="color:purple; font-size:18px;">●</span> Violência doméstica<br>
+      <span style="color:orange; font-size:18px;">●</span> Medicamento hormonal<br>
+      <span style="color:blue; font-size:18px;">●</span> Pós-parto<br>
+      <span style="color:green; font-size:18px;">●</span> Insumo regular<br>
+      <span style="color:black; font-size:16px;">★</span> Depósito
+    </div>
+    
+    
+            <div class="folium-map" id="map_792d12d3192a9d42cba5f760c3d8b5f0" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_792d12d3192a9d42cba5f760c3d8b5f0 = L.map(
+                "map_792d12d3192a9d42cba5f760c3d8b5f0",
+                {
+                    center: [-23.5605, -46.6433],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_ab83bbead1c1de9cf3a05187c0550550 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ab83bbead1c1de9cf3a05187c0550550.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var tile_layer_3f8ba264f9227fd6201331870e632fba = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors \u00a9 CARTO",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_3f8ba264f9227fd6201331870e632fba.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var tile_layer_a2ef10e2c7fa66a1d3e4c57b67ee1a30 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u00a9 OpenStreetMap contributors \u00a9 CARTO",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_a2ef10e2c7fa66a1d3e4c57b67ee1a30.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_ddc046bf36e88d1915b757eae1e0052a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_9d3bd8693bd93c7dc0f0d09a738e6f2f = L.marker(
+                [-23.5605, -46.6433],
+                {
+}
+            ).addTo(feature_group_ddc046bf36e88d1915b757eae1e0052a);
+        
+    
+            var icon_8f522d795d70bee224ecd25c52788d6c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "black",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9daffd60bd55933d6551b0638d07a9ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7f2b415e94e2b7b309ed83c42e180bc7 = $(`<div id="html_7f2b415e94e2b7b309ed83c42e180bc7" style="width: 100.0%; height: 100.0%;"><b>🏥 Hospital da Mulher (Depósito)</b><br>Lat: -23.5605, Lon: -46.6433</div>`)[0];
+                popup_9daffd60bd55933d6551b0638d07a9ff.setContent(html_7f2b415e94e2b7b309ed83c42e180bc7);
+            
+        
+
+        marker_9d3bd8693bd93c7dc0f0d09a738e6f2f.bindPopup(popup_9daffd60bd55933d6551b0638d07a9ff)
+        ;
+
+        
+    
+    
+            marker_9d3bd8693bd93c7dc0f0d09a738e6f2f.bindTooltip(
+                `<div>
+                     Hospital da Mulher (Depósito)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9d3bd8693bd93c7dc0f0d09a738e6f2f.setIcon(icon_8f522d795d70bee224ecd25c52788d6c);
+            
+    
+            feature_group_ddc046bf36e88d1915b757eae1e0052a.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_07ec4a65cc684367ebaef70fba9323e6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_8ab557cb650ddf11adff1faf69ea22d1 = L.polyline(
+                [[-23.5605, -46.6433], [-23.551644241047843, -46.562335205620215], [-23.568155297026973, -46.73314120486046], [-23.52064404602323, -46.71644448447775], [-23.5605, -46.6433]],
+                {"bubblingMouseEvents": true, "color": "#1f77b4", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1f77b4", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_07ec4a65cc684367ebaef70fba9323e6);
+        
+    
+            poly_line_8ab557cb650ddf11adff1faf69ea22d1.bindTooltip(
+                `<div>
+                     V0 — Moto-emergência
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b981d709175ceb37e0ac752cb122bd7d = L.circleMarker(
+                [-23.551644241047843, -46.562335205620215],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_07ec4a65cc684367ebaef70fba9323e6);
+        
+    
+        var popup_24c5c71ef6aae777e7de44b2c97b35ae = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_81a45dbfd6f10e5efdb944c0b5270a72 = $(`<div id="html_81a45dbfd6f10e5efdb944c0b5270a72" style="width: 100.0%; height: 100.0%;"><b>Emergência Obstétrica #003</b><br>🏷️ Tipo: Emergencia Obstetrica<br>⚖️ Prioridade: 100.0<br>📦 Demanda: 1<br>🚚 Veículo: V0 (Moto-emergência)<br>🔢 Ordem na rota: 1 de 3<br>📍 Lat: -23.5516, Lon: -46.5623</div>`)[0];
+                popup_24c5c71ef6aae777e7de44b2c97b35ae.setContent(html_81a45dbfd6f10e5efdb944c0b5270a72);
+            
+        
+
+        circle_marker_b981d709175ceb37e0ac752cb122bd7d.bindPopup(popup_24c5c71ef6aae777e7de44b2c97b35ae)
+        ;
+
+        
+    
+    
+            circle_marker_b981d709175ceb37e0ac752cb122bd7d.bindTooltip(
+                `<div>
+                     #1 — Emergência Obstétrica #003
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_bce28f949bc5fff81b9bb08ff5640f6f = L.circleMarker(
+                [-23.568155297026973, -46.73314120486046],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_07ec4a65cc684367ebaef70fba9323e6);
+        
+    
+        var popup_aed8619b26a07989f1dd6d60e07090f8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_070ae0b9c117ec238e5ea6d7daa6d20d = $(`<div id="html_070ae0b9c117ec238e5ea6d7daa6d20d" style="width: 100.0%; height: 100.0%;"><b>Atendimento Domiciliar #001</b><br>🏷️ Tipo: Violencia Domestica<br>⚖️ Prioridade: 80.0<br>📦 Demanda: 1<br>🚚 Veículo: V0 (Moto-emergência)<br>🔢 Ordem na rota: 2 de 3<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5682, Lon: -46.7331</div>`)[0];
+                popup_aed8619b26a07989f1dd6d60e07090f8.setContent(html_070ae0b9c117ec238e5ea6d7daa6d20d);
+            
+        
+
+        circle_marker_bce28f949bc5fff81b9bb08ff5640f6f.bindPopup(popup_aed8619b26a07989f1dd6d60e07090f8)
+        ;
+
+        
+    
+    
+            circle_marker_bce28f949bc5fff81b9bb08ff5640f6f.bindTooltip(
+                `<div>
+                     #2 — Atendimento Domiciliar #001
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_64ff8095604f8f9539368f63eee31c27 = L.circleMarker(
+                [-23.52064404602323, -46.71644448447775],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_07ec4a65cc684367ebaef70fba9323e6);
+        
+    
+        var popup_4fc562b04bdba5ab0738e75ab99038f8 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d7410999e4a082e881a34140c183aa3e = $(`<div id="html_d7410999e4a082e881a34140c183aa3e" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #011</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V0 (Moto-emergência)<br>🔢 Ordem na rota: 3 de 3<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5206, Lon: -46.7164</div>`)[0];
+                popup_4fc562b04bdba5ab0738e75ab99038f8.setContent(html_d7410999e4a082e881a34140c183aa3e);
+            
+        
+
+        circle_marker_64ff8095604f8f9539368f63eee31c27.bindPopup(popup_4fc562b04bdba5ab0738e75ab99038f8)
+        ;
+
+        
+    
+    
+            circle_marker_64ff8095604f8f9539368f63eee31c27.bindTooltip(
+                `<div>
+                     #3 — Visita Pós-parto #011
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_07ec4a65cc684367ebaef70fba9323e6.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_4095e7a3c0aeecdfd371106ab602584d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_12273a5f77ab4581105ac070b9a7f4cc = L.polyline(
+                [[-23.5605, -46.6433], [-23.685208274781765, -46.64269763700605], [-23.575506934259845, -46.50315474665117], [-23.5605, -46.6433]],
+                {"bubblingMouseEvents": true, "color": "#ff7f0e", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#ff7f0e", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4095e7a3c0aeecdfd371106ab602584d);
+        
+    
+            poly_line_12273a5f77ab4581105ac070b9a7f4cc.bindTooltip(
+                `<div>
+                     V1 — Moto-emergência
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_8ce2db54981cdf0e62b4ee3dd1adb5ad = L.circleMarker(
+                [-23.685208274781765, -46.64269763700605],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4095e7a3c0aeecdfd371106ab602584d);
+        
+    
+        var popup_4fbf02a153458e9b767c0477b4b9c193 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_d6dc2bdc8646a45157ea064ec6c43788 = $(`<div id="html_d6dc2bdc8646a45157ea064ec6c43788" style="width: 100.0%; height: 100.0%;"><b>Atendimento Domiciliar #022</b><br>🏷️ Tipo: Violencia Domestica<br>⚖️ Prioridade: 80.0<br>📦 Demanda: 1<br>🚚 Veículo: V1 (Moto-emergência)<br>🔢 Ordem na rota: 1 de 2<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.6852, Lon: -46.6427</div>`)[0];
+                popup_4fbf02a153458e9b767c0477b4b9c193.setContent(html_d6dc2bdc8646a45157ea064ec6c43788);
+            
+        
+
+        circle_marker_8ce2db54981cdf0e62b4ee3dd1adb5ad.bindPopup(popup_4fbf02a153458e9b767c0477b4b9c193)
+        ;
+
+        
+    
+    
+            circle_marker_8ce2db54981cdf0e62b4ee3dd1adb5ad.bindTooltip(
+                `<div>
+                     #1 — Atendimento Domiciliar #022
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3fa56729dbfec1e6d8de8bbf27e006b0 = L.circleMarker(
+                [-23.575506934259845, -46.50315474665117],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4095e7a3c0aeecdfd371106ab602584d);
+        
+    
+        var popup_96196f5041e32b60a7d3e245de171cbf = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_62cbecc9271345271c5d4c15c0cece1c = $(`<div id="html_62cbecc9271345271c5d4c15c0cece1c" style="width: 100.0%; height: 100.0%;"><b>Atendimento Domiciliar #016</b><br>🏷️ Tipo: Violencia Domestica<br>⚖️ Prioridade: 80.0<br>📦 Demanda: 1<br>🚚 Veículo: V1 (Moto-emergência)<br>🔢 Ordem na rota: 2 de 2<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5755, Lon: -46.5032</div>`)[0];
+                popup_96196f5041e32b60a7d3e245de171cbf.setContent(html_62cbecc9271345271c5d4c15c0cece1c);
+            
+        
+
+        circle_marker_3fa56729dbfec1e6d8de8bbf27e006b0.bindPopup(popup_96196f5041e32b60a7d3e245de171cbf)
+        ;
+
+        
+    
+    
+            circle_marker_3fa56729dbfec1e6d8de8bbf27e006b0.bindTooltip(
+                `<div>
+                     #2 — Atendimento Domiciliar #016
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4095e7a3c0aeecdfd371106ab602584d.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_4fe117d2fd3acefe11e938b775736bd3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_cf9b2525c1bc2ead8dbe403699dc0610 = L.polyline(
+                [[-23.5605, -46.6433], [-23.512971315543012, -46.63576890345781], [-23.537904008478726, -46.628407193040296], [-23.647043044532925, -46.70932694152155], [-23.57855925509814, -46.63038005334693], [-23.59860879440222, -46.599982063864644], [-23.530158438549645, -46.593150959241946], [-23.506824602420316, -46.61066743892494], [-23.5605, -46.6433]],
+                {"bubblingMouseEvents": true, "color": "#2ca02c", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#2ca02c", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+            poly_line_cf9b2525c1bc2ead8dbe403699dc0610.bindTooltip(
+                `<div>
+                     V2 — Van-frigorífica
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e9d64255ee87a1b7b225c33fa10b29ec = L.circleMarker(
+                [-23.512971315543012, -46.63576890345781],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_d1095afec431d06384763cd6f7d2cb2d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7db9b02b164e16035a447e09e1439942 = $(`<div id="html_7db9b02b164e16035a447e09e1439942" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #000</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 1 de 7<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5130, Lon: -46.6358</div>`)[0];
+                popup_d1095afec431d06384763cd6f7d2cb2d.setContent(html_7db9b02b164e16035a447e09e1439942);
+            
+        
+
+        circle_marker_e9d64255ee87a1b7b225c33fa10b29ec.bindPopup(popup_d1095afec431d06384763cd6f7d2cb2d)
+        ;
+
+        
+    
+    
+            circle_marker_e9d64255ee87a1b7b225c33fa10b29ec.bindTooltip(
+                `<div>
+                     #1 — Visita Pós-parto #000
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9668b0a451cf00f064e5d5938947b1bf = L.circleMarker(
+                [-23.537904008478726, -46.628407193040296],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_958eb73121e844d0a45d84a095d988e2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_086fcbfb5293aad40201b4e3d7a86c33 = $(`<div id="html_086fcbfb5293aad40201b4e3d7a86c33" style="width: 100.0%; height: 100.0%;"><b>Entrega Hormonal #008</b><br>🏷️ Tipo: Medicamento Hormonal<br>⚖️ Prioridade: 50.0<br>📦 Demanda: 3<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 2 de 7<br>⏰ Janela: 08:00–12:00<br>📍 Lat: -23.5379, Lon: -46.6284</div>`)[0];
+                popup_958eb73121e844d0a45d84a095d988e2.setContent(html_086fcbfb5293aad40201b4e3d7a86c33);
+            
+        
+
+        circle_marker_9668b0a451cf00f064e5d5938947b1bf.bindPopup(popup_958eb73121e844d0a45d84a095d988e2)
+        ;
+
+        
+    
+    
+            circle_marker_9668b0a451cf00f064e5d5938947b1bf.bindTooltip(
+                `<div>
+                     #2 — Entrega Hormonal #008
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_07240f7e88159958abbe65a84e628c43 = L.circleMarker(
+                [-23.647043044532925, -46.70932694152155],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_7b3a088c6f1fc93c19d67253fe3900dc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_be112c177677bd33584f2dc316c1bead = $(`<div id="html_be112c177677bd33584f2dc316c1bead" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #009</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 5<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 3 de 7<br>📍 Lat: -23.6470, Lon: -46.7093</div>`)[0];
+                popup_7b3a088c6f1fc93c19d67253fe3900dc.setContent(html_be112c177677bd33584f2dc316c1bead);
+            
+        
+
+        circle_marker_07240f7e88159958abbe65a84e628c43.bindPopup(popup_7b3a088c6f1fc93c19d67253fe3900dc)
+        ;
+
+        
+    
+    
+            circle_marker_07240f7e88159958abbe65a84e628c43.bindTooltip(
+                `<div>
+                     #3 — Reposição de Insumos #009
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_6a481e788ec1b0fee73e0384fba9a891 = L.circleMarker(
+                [-23.57855925509814, -46.63038005334693],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_5235ea734e9e030299012c6ecfffbe8d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_116f5bee6d6450dc1cf0ab58cb2c27e2 = $(`<div id="html_116f5bee6d6450dc1cf0ab58cb2c27e2" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #021</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 4<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 4 de 7<br>📍 Lat: -23.5786, Lon: -46.6304</div>`)[0];
+                popup_5235ea734e9e030299012c6ecfffbe8d.setContent(html_116f5bee6d6450dc1cf0ab58cb2c27e2);
+            
+        
+
+        circle_marker_6a481e788ec1b0fee73e0384fba9a891.bindPopup(popup_5235ea734e9e030299012c6ecfffbe8d)
+        ;
+
+        
+    
+    
+            circle_marker_6a481e788ec1b0fee73e0384fba9a891.bindTooltip(
+                `<div>
+                     #4 — Reposição de Insumos #021
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_b867daf5f1da9104383516ddf46a3d41 = L.circleMarker(
+                [-23.59860879440222, -46.599982063864644],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_3aa48fa94d372417574f405f844803f2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_70116a0e4cf077d81eeb270b31161323 = $(`<div id="html_70116a0e4cf077d81eeb270b31161323" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #015</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 5 de 7<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5986, Lon: -46.6000</div>`)[0];
+                popup_3aa48fa94d372417574f405f844803f2.setContent(html_70116a0e4cf077d81eeb270b31161323);
+            
+        
+
+        circle_marker_b867daf5f1da9104383516ddf46a3d41.bindPopup(popup_3aa48fa94d372417574f405f844803f2)
+        ;
+
+        
+    
+    
+            circle_marker_b867daf5f1da9104383516ddf46a3d41.bindTooltip(
+                `<div>
+                     #5 — Visita Pós-parto #015
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a49c4940b2b90124c17f9a48ee587629 = L.circleMarker(
+                [-23.530158438549645, -46.593150959241946],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_488cede395133c6b3b06ae134ee431af = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_380409f921b02317419379b14836f1ff = $(`<div id="html_380409f921b02317419379b14836f1ff" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #018</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 6 de 7<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5302, Lon: -46.5932</div>`)[0];
+                popup_488cede395133c6b3b06ae134ee431af.setContent(html_380409f921b02317419379b14836f1ff);
+            
+        
+
+        circle_marker_a49c4940b2b90124c17f9a48ee587629.bindPopup(popup_488cede395133c6b3b06ae134ee431af)
+        ;
+
+        
+    
+    
+            circle_marker_a49c4940b2b90124c17f9a48ee587629.bindTooltip(
+                `<div>
+                     #6 — Visita Pós-parto #018
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_e5b4a87c69b2c168212fc4634de3c73c = L.circleMarker(
+                [-23.506824602420316, -46.61066743892494],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_4fe117d2fd3acefe11e938b775736bd3);
+        
+    
+        var popup_d293608dbfb42f8facfcaf625728cbba = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_331722aa4df9dda586f30d0f68af0663 = $(`<div id="html_331722aa4df9dda586f30d0f68af0663" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #002</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 2<br>🚚 Veículo: V2 (Van-frigorífica)<br>🔢 Ordem na rota: 7 de 7<br>📍 Lat: -23.5068, Lon: -46.6107</div>`)[0];
+                popup_d293608dbfb42f8facfcaf625728cbba.setContent(html_331722aa4df9dda586f30d0f68af0663);
+            
+        
+
+        circle_marker_e5b4a87c69b2c168212fc4634de3c73c.bindPopup(popup_d293608dbfb42f8facfcaf625728cbba)
+        ;
+
+        
+    
+    
+            circle_marker_e5b4a87c69b2c168212fc4634de3c73c.bindTooltip(
+                `<div>
+                     #7 — Reposição de Insumos #002
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_4fe117d2fd3acefe11e938b775736bd3.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_31380200b54748619f27aebbce63cf9a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_b0c2b6da8d5bc129759569af2369e571 = L.polyline(
+                [[-23.5605, -46.6433], [-23.606501328144585, -46.6281001030161], [-23.476206197761893, -46.5184580279994], [-23.539985537236575, -46.617570886348055], [-23.609300792198034, -46.70228984307532], [-23.657009473274574, -46.6674194595235], [-23.5605, -46.6433]],
+                {"bubblingMouseEvents": true, "color": "#d62728", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#d62728", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+            poly_line_b0c2b6da8d5bc129759569af2369e571.bindTooltip(
+                `<div>
+                     V3 — Van-frigorífica
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_63d41d3446ebfe6344d6a7f3f5c7b600 = L.circleMarker(
+                [-23.606501328144585, -46.6281001030161],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+        var popup_5af89c6bc1f927c79f81f92a7a9807b2 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_e779f5d69a5c170235adbe1b616ee4c8 = $(`<div id="html_e779f5d69a5c170235adbe1b616ee4c8" style="width: 100.0%; height: 100.0%;"><b>Entrega Hormonal #005</b><br>🏷️ Tipo: Medicamento Hormonal<br>⚖️ Prioridade: 50.0<br>📦 Demanda: 3<br>🚚 Veículo: V3 (Van-frigorífica)<br>🔢 Ordem na rota: 1 de 5<br>⏰ Janela: 08:00–12:00<br>📍 Lat: -23.6065, Lon: -46.6281</div>`)[0];
+                popup_5af89c6bc1f927c79f81f92a7a9807b2.setContent(html_e779f5d69a5c170235adbe1b616ee4c8);
+            
+        
+
+        circle_marker_63d41d3446ebfe6344d6a7f3f5c7b600.bindPopup(popup_5af89c6bc1f927c79f81f92a7a9807b2)
+        ;
+
+        
+    
+    
+            circle_marker_63d41d3446ebfe6344d6a7f3f5c7b600.bindTooltip(
+                `<div>
+                     #1 — Entrega Hormonal #005
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_42a7ee6fdf86db7f308a568573bc09e1 = L.circleMarker(
+                [-23.476206197761893, -46.5184580279994],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+        var popup_633f38d559cfc0a9c0b8794049ef0f4a = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7ad923858add347acb2e1390ba3ddfc1 = $(`<div id="html_7ad923858add347acb2e1390ba3ddfc1" style="width: 100.0%; height: 100.0%;"><b>Entrega Hormonal #007</b><br>🏷️ Tipo: Medicamento Hormonal<br>⚖️ Prioridade: 50.0<br>📦 Demanda: 3<br>🚚 Veículo: V3 (Van-frigorífica)<br>🔢 Ordem na rota: 2 de 5<br>⏰ Janela: 08:00–12:00<br>📍 Lat: -23.4762, Lon: -46.5185</div>`)[0];
+                popup_633f38d559cfc0a9c0b8794049ef0f4a.setContent(html_7ad923858add347acb2e1390ba3ddfc1);
+            
+        
+
+        circle_marker_42a7ee6fdf86db7f308a568573bc09e1.bindPopup(popup_633f38d559cfc0a9c0b8794049ef0f4a)
+        ;
+
+        
+    
+    
+            circle_marker_42a7ee6fdf86db7f308a568573bc09e1.bindTooltip(
+                `<div>
+                     #2 — Entrega Hormonal #007
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_0be0c5a99430fad021df590fe44bf882 = L.circleMarker(
+                [-23.539985537236575, -46.617570886348055],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+        var popup_d9bfa0e64add3fe42e2c0878232f2951 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_b3bbe2a48649557280add98914c8dfca = $(`<div id="html_b3bbe2a48649557280add98914c8dfca" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #023</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V3 (Van-frigorífica)<br>🔢 Ordem na rota: 3 de 5<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5400, Lon: -46.6176</div>`)[0];
+                popup_d9bfa0e64add3fe42e2c0878232f2951.setContent(html_b3bbe2a48649557280add98914c8dfca);
+            
+        
+
+        circle_marker_0be0c5a99430fad021df590fe44bf882.bindPopup(popup_d9bfa0e64add3fe42e2c0878232f2951)
+        ;
+
+        
+    
+    
+            circle_marker_0be0c5a99430fad021df590fe44bf882.bindTooltip(
+                `<div>
+                     #3 — Visita Pós-parto #023
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c8917151a5f96e01515ab9c824a9040 = L.circleMarker(
+                [-23.609300792198034, -46.70228984307532],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+        var popup_bd8cee9d951bd81ec16ffc34fd470b09 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_c581e0f8ed21af319da1cecc0046c240 = $(`<div id="html_c581e0f8ed21af319da1cecc0046c240" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #019</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 4<br>🚚 Veículo: V3 (Van-frigorífica)<br>🔢 Ordem na rota: 4 de 5<br>📍 Lat: -23.6093, Lon: -46.7023</div>`)[0];
+                popup_bd8cee9d951bd81ec16ffc34fd470b09.setContent(html_c581e0f8ed21af319da1cecc0046c240);
+            
+        
+
+        circle_marker_9c8917151a5f96e01515ab9c824a9040.bindPopup(popup_bd8cee9d951bd81ec16ffc34fd470b09)
+        ;
+
+        
+    
+    
+            circle_marker_9c8917151a5f96e01515ab9c824a9040.bindTooltip(
+                `<div>
+                     #4 — Reposição de Insumos #019
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3269f1e8e014becf1d977b52f006e369 = L.circleMarker(
+                [-23.657009473274574, -46.6674194595235],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_31380200b54748619f27aebbce63cf9a);
+        
+    
+        var popup_f56baf5b25ab11a79f0ac0599d9d30fb = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_87475796da3fc5deb717814c8d9dc59f = $(`<div id="html_87475796da3fc5deb717814c8d9dc59f" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #024</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V3 (Van-frigorífica)<br>🔢 Ordem na rota: 5 de 5<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.6570, Lon: -46.6674</div>`)[0];
+                popup_f56baf5b25ab11a79f0ac0599d9d30fb.setContent(html_87475796da3fc5deb717814c8d9dc59f);
+            
+        
+
+        circle_marker_3269f1e8e014becf1d977b52f006e369.bindPopup(popup_f56baf5b25ab11a79f0ac0599d9d30fb)
+        ;
+
+        
+    
+    
+            circle_marker_3269f1e8e014becf1d977b52f006e369.bindTooltip(
+                `<div>
+                     #5 — Visita Pós-parto #024
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_31380200b54748619f27aebbce63cf9a.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            var feature_group_00c002ed6fb5901a9d4b00726636ff80 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_b4c5ac8a3641c54ee3a7352e8076b26b = L.polyline(
+                [[-23.5605, -46.6433], [-23.502810655648183, -46.65313856009639], [-23.521285689284014, -46.68695273863412], [-23.55854259757408, -46.678635441271545], [-23.58895326218377, -46.666578080799056], [-23.535339568167345, -46.81567155248764], [-23.58026401197966, -46.73445842153871], [-23.553461515146175, -46.68600117545267], [-23.643347096024467, -46.68706678649956], [-23.5605, -46.6433]],
+                {"bubblingMouseEvents": true, "color": "#9467bd", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#9467bd", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+            poly_line_b4c5ac8a3641c54ee3a7352e8076b26b.bindTooltip(
+                `<div>
+                     V4 — Veículo-padrão
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_120cfb4d3677f43503b295ec6c4b7c7c = L.circleMarker(
+                [-23.502810655648183, -46.65313856009639],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_b0c2825cc1e6f1c02a973ae720058c7c = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_976804b1269ddeeb88730362ab9f7d45 = $(`<div id="html_976804b1269ddeeb88730362ab9f7d45" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #010</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 1 de 8<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5028, Lon: -46.6531</div>`)[0];
+                popup_b0c2825cc1e6f1c02a973ae720058c7c.setContent(html_976804b1269ddeeb88730362ab9f7d45);
+            
+        
+
+        circle_marker_120cfb4d3677f43503b295ec6c4b7c7c.bindPopup(popup_b0c2825cc1e6f1c02a973ae720058c7c)
+        ;
+
+        
+    
+    
+            circle_marker_120cfb4d3677f43503b295ec6c4b7c7c.bindTooltip(
+                `<div>
+                     #1 — Visita Pós-parto #010
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_45b1a2bd24f32d60920f552fe4888598 = L.circleMarker(
+                [-23.521285689284014, -46.68695273863412],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_3953e4a8bb4170f1fff91c8ca5fddaec = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_630b4ceb4eaf93d3584bd185d01d8d60 = $(`<div id="html_630b4ceb4eaf93d3584bd185d01d8d60" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #014</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 5<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 2 de 8<br>📍 Lat: -23.5213, Lon: -46.6870</div>`)[0];
+                popup_3953e4a8bb4170f1fff91c8ca5fddaec.setContent(html_630b4ceb4eaf93d3584bd185d01d8d60);
+            
+        
+
+        circle_marker_45b1a2bd24f32d60920f552fe4888598.bindPopup(popup_3953e4a8bb4170f1fff91c8ca5fddaec)
+        ;
+
+        
+    
+    
+            circle_marker_45b1a2bd24f32d60920f552fe4888598.bindTooltip(
+                `<div>
+                     #2 — Reposição de Insumos #014
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_09979efd516e91828106b577a3786aa6 = L.circleMarker(
+                [-23.55854259757408, -46.678635441271545],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_1690955683c4e4a36dc02cd51c567a85 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_86bc3bce9e6b1d055f9fa37ca8f30ae6 = $(`<div id="html_86bc3bce9e6b1d055f9fa37ca8f30ae6" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #006</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 5<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 3 de 8<br>📍 Lat: -23.5585, Lon: -46.6786</div>`)[0];
+                popup_1690955683c4e4a36dc02cd51c567a85.setContent(html_86bc3bce9e6b1d055f9fa37ca8f30ae6);
+            
+        
+
+        circle_marker_09979efd516e91828106b577a3786aa6.bindPopup(popup_1690955683c4e4a36dc02cd51c567a85)
+        ;
+
+        
+    
+    
+            circle_marker_09979efd516e91828106b577a3786aa6.bindTooltip(
+                `<div>
+                     #3 — Reposição de Insumos #006
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_51a1ab55a5e2a2db9d6a0e2c8c385064 = L.circleMarker(
+                [-23.58895326218377, -46.666578080799056],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_a1b9c4b506cc55cbe6bc7ac856afc1fc = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_060b02f9f4c0d42cc8d854e33c0c1958 = $(`<div id="html_060b02f9f4c0d42cc8d854e33c0c1958" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #017</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 4 de 8<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5890, Lon: -46.6666</div>`)[0];
+                popup_a1b9c4b506cc55cbe6bc7ac856afc1fc.setContent(html_060b02f9f4c0d42cc8d854e33c0c1958);
+            
+        
+
+        circle_marker_51a1ab55a5e2a2db9d6a0e2c8c385064.bindPopup(popup_a1b9c4b506cc55cbe6bc7ac856afc1fc)
+        ;
+
+        
+    
+    
+            circle_marker_51a1ab55a5e2a2db9d6a0e2c8c385064.bindTooltip(
+                `<div>
+                     #4 — Visita Pós-parto #017
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_143f9edeffe8398886bf9fa8f6b56b78 = L.circleMarker(
+                [-23.535339568167345, -46.81567155248764],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_a8b0aa8c6fe78e48fb0bf50c9dffb618 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_08ba94d3c0c156daedfb48c363fc3af4 = $(`<div id="html_08ba94d3c0c156daedfb48c363fc3af4" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #013</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 5 de 8<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5353, Lon: -46.8157</div>`)[0];
+                popup_a8b0aa8c6fe78e48fb0bf50c9dffb618.setContent(html_08ba94d3c0c156daedfb48c363fc3af4);
+            
+        
+
+        circle_marker_143f9edeffe8398886bf9fa8f6b56b78.bindPopup(popup_a8b0aa8c6fe78e48fb0bf50c9dffb618)
+        ;
+
+        
+    
+    
+            circle_marker_143f9edeffe8398886bf9fa8f6b56b78.bindTooltip(
+                `<div>
+                     #5 — Visita Pós-parto #013
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_446dc5e9d8a0fc741611ae9f5e6f0f71 = L.circleMarker(
+                [-23.58026401197966, -46.73445842153871],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_17040d0bc9d9c81486d65ce68a256829 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_ea0cceda4f98ce50b037b8913c9b4238 = $(`<div id="html_ea0cceda4f98ce50b037b8913c9b4238" style="width: 100.0%; height: 100.0%;"><b>Visita Pós-parto #004</b><br>🏷️ Tipo: Pos Parto<br>⚖️ Prioridade: 30.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 6 de 8<br>⏰ Janela: 09:00–15:00<br>🌞 Horário seguro: 08h–18h<br>📍 Lat: -23.5803, Lon: -46.7345</div>`)[0];
+                popup_17040d0bc9d9c81486d65ce68a256829.setContent(html_ea0cceda4f98ce50b037b8913c9b4238);
+            
+        
+
+        circle_marker_446dc5e9d8a0fc741611ae9f5e6f0f71.bindPopup(popup_17040d0bc9d9c81486d65ce68a256829)
+        ;
+
+        
+    
+    
+            circle_marker_446dc5e9d8a0fc741611ae9f5e6f0f71.bindTooltip(
+                `<div>
+                     #6 — Visita Pós-parto #004
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ad2a5c67a72795751e6ed4c9f3f1fd11 = L.circleMarker(
+                [-23.553461515146175, -46.68600117545267],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_527c56bc2a511f1b0109398dd72decee = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_812c09ddba6e66d590b3e902976a71c7 = $(`<div id="html_812c09ddba6e66d590b3e902976a71c7" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #020</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 7 de 8<br>📍 Lat: -23.5535, Lon: -46.6860</div>`)[0];
+                popup_527c56bc2a511f1b0109398dd72decee.setContent(html_812c09ddba6e66d590b3e902976a71c7);
+            
+        
+
+        circle_marker_ad2a5c67a72795751e6ed4c9f3f1fd11.bindPopup(popup_527c56bc2a511f1b0109398dd72decee)
+        ;
+
+        
+    
+    
+            circle_marker_ad2a5c67a72795751e6ed4c9f3f1fd11.bindTooltip(
+                `<div>
+                     #7 — Reposição de Insumos #020
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_a23420fb7ae0a8be551866be98447069 = L.circleMarker(
+                [-23.643347096024467, -46.68706678649956],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 2}
+            ).addTo(feature_group_00c002ed6fb5901a9d4b00726636ff80);
+        
+    
+        var popup_a12336eac04f49f2a056c5d608c00482 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_a669dbe8960256a784ecc6df9369bdfb = $(`<div id="html_a669dbe8960256a784ecc6df9369bdfb" style="width: 100.0%; height: 100.0%;"><b>Reposição de Insumos #012</b><br>🏷️ Tipo: Insumo Regular<br>⚖️ Prioridade: 10.0<br>📦 Demanda: 2<br>🚚 Veículo: V4 (Veículo-padrão)<br>🔢 Ordem na rota: 8 de 8<br>📍 Lat: -23.6433, Lon: -46.6871</div>`)[0];
+                popup_a12336eac04f49f2a056c5d608c00482.setContent(html_a669dbe8960256a784ecc6df9369bdfb);
+            
+        
+
+        circle_marker_a23420fb7ae0a8be551866be98447069.bindPopup(popup_a12336eac04f49f2a056c5d608c00482)
+        ;
+
+        
+    
+    
+            circle_marker_a23420fb7ae0a8be551866be98447069.bindTooltip(
+                `<div>
+                     #8 — Reposição de Insumos #012
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_00c002ed6fb5901a9d4b00726636ff80.addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+        
+    
+            map_792d12d3192a9d42cba5f760c3d8b5f0.fitBounds(
+                [[-23.735208274781765, -46.86567155248764], [-23.426206197761893, -46.45315474665117]],
+                {}
+            );
+        
+    
+            var layer_control_d4901fa39b7fa2b633bea0926f3862dd_layers = {
+                base_layers : {
+                    "OpenStreetMap" : tile_layer_ab83bbead1c1de9cf3a05187c0550550,
+                    "CartoDB (claro)" : tile_layer_3f8ba264f9227fd6201331870e632fba,
+                    "CartoDB (escuro)" : tile_layer_a2ef10e2c7fa66a1d3e4c57b67ee1a30,
+                },
+                overlays :  {
+                    "\ud83c\udfe5 Dep\u00f3sito" : feature_group_ddc046bf36e88d1915b757eae1e0052a,
+                    "\ud83d\ude9a V0 \u2014 Moto-emerg\u00eancia (3 paradas)" : feature_group_07ec4a65cc684367ebaef70fba9323e6,
+                    "\ud83d\ude9a V1 \u2014 Moto-emerg\u00eancia (2 paradas)" : feature_group_4095e7a3c0aeecdfd371106ab602584d,
+                    "\ud83d\ude9a V2 \u2014 Van-frigor\u00edfica (7 paradas)" : feature_group_4fe117d2fd3acefe11e938b775736bd3,
+                    "\ud83d\ude9a V3 \u2014 Van-frigor\u00edfica (5 paradas)" : feature_group_31380200b54748619f27aebbce63cf9a,
+                    "\ud83d\ude9a V4 \u2014 Ve\u00edculo-padr\u00e3o (8 paradas)" : feature_group_00c002ed6fb5901a9d4b00726636ff80,
+                },
+            };
+            let layer_control_d4901fa39b7fa2b633bea0926f3862dd = L.control.layers(
+                layer_control_d4901fa39b7fa2b633bea0926f3862dd_layers.base_layers,
+                layer_control_d4901fa39b7fa2b633bea0926f3862dd_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_792d12d3192a9d42cba5f760c3d8b5f0);
+
+        
+</script>
+</html>

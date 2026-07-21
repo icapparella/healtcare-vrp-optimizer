@@ -1,0 +1,161 @@
+{
+  "scenario": {
+    "name": "SP",
+    "label": "São Paulo (metropolitano)",
+    "num_points": 25,
+    "num_vehicles": 5
+  },
+  "baselines": {
+    "nearest_neighbor": {
+      "fitness": 596966.972479493,
+      "total_cost": 390.320742782564,
+      "total_distance_km": 201.21646991057423,
+      "capacity_violations": 14.0,
+      "range_violation_km": 0.0,
+      "forbidden_visits": 4.0,
+      "priority_delay_score": 28183.70580856098,
+      "time_window_score": 209.24011958850883,
+      "time_window_late_score": 0.0,
+      "time_window_early_score": 209.24011958850883,
+      "unsafe_hour_score": 0.0,
+      "unvisited_points": 0.0
+    },
+    "priority_first": {
+      "fitness": 795123.8767602493,
+      "total_cost": 577.8019195596715,
+      "total_distance_km": 326.53921707446034,
+      "capacity_violations": 15.0,
+      "range_violation_km": 1.2139215309513531,
+      "forbidden_visits": 6.0,
+      "priority_delay_score": 16193.13274082497,
+      "time_window_score": 20.594049526175695,
+      "time_window_late_score": 0.0,
+      "time_window_early_score": 20.594049526175695,
+      "unsafe_hour_score": 0.0,
+      "unvisited_points": 0.0
+    }
+  },
+  "experiments": {
+    "A_explorador": {
+      "config": {
+        "population_size": 150,
+        "generations": 200,
+        "crossover_rate": 0.8,
+        "mutation_rate": 0.35,
+        "tournament_k": 3,
+        "elite_size": 2,
+        "seed": 42,
+        "stagnation_limit": 0,
+        "priority_bias_fraction": 0.0
+      },
+      "best_fitness": 39446.878884791455,
+      "best_metrics": {
+        "fitness": 39446.878884791455,
+        "total_cost": 531.9075974940189,
+        "total_distance_km": 277.7045996440754,
+        "capacity_violations": 0.0,
+        "range_violation_km": 0.0,
+        "forbidden_visits": 0.0,
+        "priority_delay_score": 19408.39124329415,
+        "time_window_score": 98.18880070913616,
+        "time_window_late_score": 0.0,
+        "time_window_early_score": 98.18880070913616,
+        "unsafe_hour_score": 0.0,
+        "unvisited_points": 0.0
+      },
+      "total_time_s": 3.8531394000165164,
+      "generations_run": 200
+    },
+    "B_explotador": {
+      "config": {
+        "population_size": 60,
+        "generations": 200,
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.08,
+        "tournament_k": 5,
+        "elite_size": 3,
+        "seed": 42,
+        "stagnation_limit": 0,
+        "priority_bias_fraction": 0.0
+      },
+      "best_fitness": 48279.472881280264,
+      "best_metrics": {
+        "fitness": 48279.472881280264,
+        "total_cost": 545.1346956659957,
+        "total_distance_km": 280.3177641257058,
+        "capacity_violations": 0.0,
+        "range_violation_km": 0.0,
+        "forbidden_visits": 0.0,
+        "priority_delay_score": 23784.569875460296,
+        "time_window_score": 165.1984346936751,
+        "time_window_late_score": 0.0,
+        "time_window_early_score": 165.1984346936751,
+        "unsafe_hour_score": 0.0,
+        "unvisited_points": 0.0
+      },
+      "total_time_s": 2.202028800267726,
+      "generations_run": 200
+    },
+    "C_balanceado": {
+      "config": {
+        "population_size": 100,
+        "generations": 200,
+        "crossover_rate": 0.85,
+        "mutation_rate": 0.2,
+        "tournament_k": 3,
+        "elite_size": 2,
+        "seed": 42,
+        "stagnation_limit": 0,
+        "priority_bias_fraction": 0.0
+      },
+      "best_fitness": 60214.03765125126,
+      "best_metrics": {
+        "fitness": 60214.03765125126,
+        "total_cost": 576.9166200951258,
+        "total_distance_km": 291.05902817358526,
+        "capacity_violations": 1.0,
+        "range_violation_km": 0.0,
+        "forbidden_visits": 0.0,
+        "priority_delay_score": 24781.298525086775,
+        "time_window_score": 74.52398098259027,
+        "time_window_late_score": 0.0,
+        "time_window_early_score": 74.52398098259027,
+        "unsafe_hour_score": 0.0,
+        "unvisited_points": 0.0
+      },
+      "total_time_s": 3.6718154000118375,
+      "generations_run": 200
+    },
+    "D_fiap_inspired": {
+      "config": {
+        "population_size": 120,
+        "generations": 500,
+        "crossover_rate": 0.85,
+        "mutation_rate": 0.15,
+        "tournament_k": 4,
+        "elite_size": 3,
+        "seed": 42,
+        "stagnation_limit": 50,
+        "priority_bias_fraction": 0.7
+      },
+      "best_fitness": 54355.22358306965,
+      "best_metrics": {
+        "fitness": 54355.22358306965,
+        "total_cost": 545.8312793330401,
+        "total_distance_km": 280.1204908866999,
+        "capacity_violations": 0.0,
+        "range_violation_km": 0.0,
+        "forbidden_visits": 0.0,
+        "priority_delay_score": 26868.33760280419,
+        "time_window_score": 72.71709812823497,
+        "time_window_late_score": 0.0,
+        "time_window_early_score": 72.71709812823497,
+        "unsafe_hour_score": 0.0,
+        "unvisited_points": 0.0
+      },
+      "total_time_s": 1.126959300134331,
+      "generations_run": 69
+    }
+  },
+  "best_experiment": "A_explorador"
+}

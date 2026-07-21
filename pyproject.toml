@@ -1,0 +1,35 @@
+[tool.poetry]
+name = "vrp-saude-mulher"
+version = "1.0.0"
+description = "Otimização de rotas para distribuição de medicamentos e atendimento especializado em saúde da mulher — Tech Challenge Fase 2"
+authors = ["Grupo Tech Challenge"]
+readme = "README.md"
+packages = [{include = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+folium = "^0.15.0"
+matplotlib = "^3.7.0"
+numpy = "^1.24.0"
+plotly = "^5.18.0"
+streamlit = "^1.28.0"
+streamlit-folium = "^0.15.0"
+# Groq não exige SDK — usa urllib.request puro em src/llm/client.py.
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+ruff = "^0.1.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
