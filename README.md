@@ -19,8 +19,8 @@ Sistema de **Vehicle Routing Problem (VRP)** que usa **Algoritmo Genético** par
 ## Instalação
 
 ```bash
-git clone <url-do-repositorio>
-cd tech-challenge-fase2
+git clone https://github.com/icapparella/healtcare-vrp-optimizer.git
+cd healtcare-vrp-optimizer
 ```
 
 **Poetry (recomendado):**
@@ -79,7 +79,7 @@ make notebook       # abre o notebook de demonstração ponta a ponta
 ## Estrutura do Projeto
 
 ```
-tech-challenge-fase2/
+healtcare-vrp-optimizer/
 ├── app.py                        # Interface Streamlit — ponto de entrada
 ├── run_experiments.py            # Script standalone: GA × baselines, gera outputs/
 ├── pyproject.toml                # Dependências (Poetry)
