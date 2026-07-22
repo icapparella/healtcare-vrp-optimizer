@@ -199,9 +199,12 @@ tests/
 |-- test_fitness.py                    # cada termo da função fitness
 |-- test_ga_integration.py             # loop completo, ponta a ponta
 |-- test_llm_template.py               # provider offline
-|-- test_groq_and_plotly.py            # Groq (retry/erros), mapa Plotly
-|-- test_real_addresses_and_fleet.py   # base de endereços reais de SP
-`-- test_new_features.py               # parada por estagnação, viés de prioridade, pesos de janela
+|-- test_templates_extra.py            # branches extras do fallback offline (Q&A, protocolos, JSON malformado)
+|-- test_prompts.py                    # os 4 prompts (manual, roteiro, relatório, Q&A)
+|-- test_groq_and_plotly.py            # Groq (retry/erros/log), mapa Plotly
+|-- test_maps.py                       # mapa Folium + fallback estático (matplotlib)
+|-- test_real_addresses_and_fleet.py   # base de endereços reais de SP + roteamento OSRM
+`-- test_new_features.py               # parada por estagnação, viés de prioridade, pesos de janela, baseline Priority-First
 ```
 
 Não há separação unit/integration porque nada aqui depende de rede por padrão — os testes de LLM usam mocks de `urllib.request`, não chamadas reais.
@@ -211,7 +214,28 @@ Não há separação unit/integration porque nada aqui depende de rede por padr�
 ```bash
 pytest tests/ -v          # roda tudo
 pytest tests/ --cov=src   # com cobertura
+make coverage              
 ```
+
+### 2.3 Cobertura (medida em 22/07/2026)
+
+**87 testes, 100% passando, 96% de cobertura de linha em `src/`** (`pytest --cov=src --cov-report=term-missing`):
+
+| Módulo | Cobertura | Observação |
+|---|---:|---|
+| `vrp/fitness.py`, `llm/client.py` | 100% | todos os 9 termos da fitness e os 2 providers (Groq + template), incluindo retry/erros HTTP e log JSONL |
+| `vrp/models.py`, `vrp/genome.py` | 96% | ramos principais cobertos; falta borda de validação |
+| `visualization/maps.py` | 99% | Folium (com/sem OSRM) e fallback estático matplotlib, ambos ponta a ponta |
+| `vrp/ga.py` | 95% | loop evolutivo completo, parada por estagnação |
+| `llm/prompts.py` | 98% | os 4 prompts (manual, roteiro, relatório, Q&A), com/sem janela de tempo e horário seguro |
+| `llm/templates.py` | 94% | fallback determinístico — os 5 protocolos do manual, os 6 ramos do Q&A, JSON malformado |
+| `visualization/routing.py` | 98% | integração OSRM — sucesso, sem rota, timeout e sem rede, para geometria e distância |
+| `vrp/baselines.py` | 93% | Nearest Neighbor e Priority-First |
+| `vrp/operators.py` | 98% | seleção, crossover, 3 mutações |
+| `visualization/plotly_map.py` | 85% | mapa nativo do Streamlit |
+| **Total** | **96%** | 1079 statements, 43 não cobertos |
+
+O núcleo do algoritmo genético (`vrp/`) e a integração com LLM (`llm/`) estão praticamente 100% cobertos, por serem a parte mais crítica do sistema. O que resta não coberto é majoritariamente código defensivo difícil de forçar em teste (ex.: `if not progressed: break` em `baselines.py`, que é uma rede de segurança que nunca deveria disparar) ou variações menores de conteúdo sem valor adicional de teste.
 
 ---
 

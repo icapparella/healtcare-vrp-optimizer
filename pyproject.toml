@@ -2,7 +2,7 @@
 name = "vrp-saude-mulher"
 version = "1.0.0"
 description = "Otimização de rotas para distribuição de medicamentos e atendimento especializado em saúde da mulher — Tech Challenge Fase 2"
-authors = ["Grupo Tech Challenge"]
+authors = ["Iris Capparella"]
 readme = "README.md"
 packages = [{include = "src"}]
 
@@ -33,3 +33,7 @@ addopts = "-v --tb=short"
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+
+[tool.ruff.lint.per-file-ignores]
+# app.py precisa inserir ROOT no sys.path antes de importar `src.*`
+"app.py" = ["E402"]

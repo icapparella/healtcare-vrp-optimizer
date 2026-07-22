@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Testes / cobertura / lint
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Artefatos gerados (run_experiments.py / app.py)
+outputs/
+data/synthetic/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

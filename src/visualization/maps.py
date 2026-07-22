@@ -320,7 +320,6 @@ def plot_comparison_bar(
     `comparisons` é uma lista de dicts com chaves:
         name, total_distance_km, total_cost, fitness, priority_delay_score
     """
-    import numpy as np
 
     metrics = ["total_distance_km", "total_cost", "priority_delay_score", "fitness"]
     labels = ["Distância (km)", "Custo (R$)", "Atraso prioridade", "Fitness"]

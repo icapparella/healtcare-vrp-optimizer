@@ -1,9 +1,12 @@
 """Testes para endereços reais, frota custom e roteamento OSRM."""
 
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import pytest
 
 from src.data import (
     SP_LOCATIONS,
@@ -11,7 +14,7 @@ from src.data import (
     make_real_sp_points,
     make_synthetic_fleet,
 )
-from src.visualization.routing import get_route_geometry
+from src.visualization.routing import get_route_distance_km, get_route_geometry
 
 
 # ---- Endereços reais SP ----
@@ -110,3 +113,79 @@ def test_osrm_handles_too_few_points():
     """Com 0 ou 1 ponto, devolve a entrada sem chamar a API."""
     assert get_route_geometry([], use_osrm=True) == []
     assert get_route_geometry([(-23.55, -46.63)], use_osrm=True) == [(-23.55, -46.63)]
+
+
+class _FakeOsrmResponse:
+    def __init__(self, payload: dict):
+        self._payload = payload
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        pass
+
+    def read(self):
+        return json.dumps(self._payload).encode("utf-8")
+
+
+def test_osrm_geometry_success_returns_full_polyline():
+    """Com resposta válida, converte [lon, lat] (GeoJSON) para (lat, lon)."""
+    import urllib.request
+
+    payload = {
+        "code": "Ok",
+        "routes": [{"geometry": {"coordinates": [
+            [-46.63, -23.55], [-46.64, -23.56], [-46.65, -23.57],
+        ]}}],
+    }
+    original = urllib.request.urlopen
+    urllib.request.urlopen = lambda req, timeout=None: _FakeOsrmResponse(payload)
+    try:
+        out = get_route_geometry([(-23.55, -46.63), (-23.57, -46.65)], use_osrm=True)
+        assert out == [(-23.55, -46.63), (-23.56, -46.64), (-23.57, -46.65)]
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_osrm_geometry_handles_no_route_in_response():
+    """Resposta sem code='Ok' cai para a entrada original."""
+    import urllib.request
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = lambda req, timeout=None: _FakeOsrmResponse({"code": "NoRoute"})
+    try:
+        coords = [(-23.55, -46.63), (-23.57, -46.65)]
+        assert get_route_geometry(coords, use_osrm=True) == coords
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_osrm_distance_km_success():
+    """get_route_distance_km converte metros (resposta OSRM) para km."""
+    import urllib.request
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = lambda req, timeout=None: _FakeOsrmResponse(
+        {"code": "Ok", "routes": [{"distance": 12345.0}]}
+    )
+    try:
+        km = get_route_distance_km([(-23.55, -46.63), (-23.57, -46.65)], use_osrm=True)
+        assert km == pytest.approx(12.345)
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_osrm_distance_km_disabled_or_too_few_points_returns_none():
+    assert get_route_distance_km([(-23.55, -46.63)], use_osrm=True) is None
+    assert get_route_distance_km(
+        [(-23.55, -46.63), (-23.56, -46.64)], use_osrm=False,
+    ) is None
+
+
+def test_osrm_distance_km_network_failure_returns_none():
+    km = get_route_distance_km(
+        [(-23.55, -46.63), (-23.56, -46.64)], use_osrm=True,
+        base_url="https://invalid.osrm.local", timeout=1.0,
+    )
+    assert km is None

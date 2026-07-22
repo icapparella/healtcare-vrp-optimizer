@@ -13,7 +13,7 @@ geografia por completo.
 
 from __future__ import annotations
 
-from typing import Dict, List
+from typing import List
 
 from .models import DeliveryPoint, Route, Vehicle, VRPSolution
 

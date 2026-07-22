@@ -1,7 +1,7 @@
 """
 Interface Streamlit — versão orientada ao usuário final.
 
-  - A sidebar começa simples: cenário, tamanho da operação e modo (Rápido /
+  - Sidebar: cenário, tamanho da operação e modo (Rápido /
     Padrão / Caprichado). Hiperparâmetros técnicos ficam num expander
     recolhido por padrão.
   - Métricas são apresentadas em linguagem operacional (paradas, km, horas,
@@ -9,7 +9,7 @@ Interface Streamlit — versão orientada ao usuário final.
   - O Q&A é uma conversa de chat com histórico persistido.
   - Há downloads de rota em CSV (pra colar no Excel) e mapa HTML (pra
     mandar ao motorista).
-  - A tela inicial explica o que o sistema faz, sem exigir leitura de README.
+  - A tela inicial explica o que o sistema faz.
 
 Para executar:  streamlit run app.py
 """
@@ -68,7 +68,7 @@ except ImportError:
 # Helpers — formatação / conversão de unidades
 # ============================================================================
 
-# Cores oficiais por tipo de atendimento (consistentes com o mapa).
+# Cores por tipo de atendimento 
 COLOR_BY_TYPE = {
     "emergencia_obstetrica": "#E53935",   # vermelho
     "violencia_domestica":   "#8E24AA",   # roxo
@@ -173,7 +173,7 @@ def _init_state():
         "distance_matrix": None,
         "fitness_config": None,
         "baseline_metrics": None,
-        "chat_history": [],            # lista de (role, content) para o Q&A
+        "chat_history": [],            
         "scenario_label": None,
         "num_points_used": None,
         "manual_content": None,
@@ -247,18 +247,17 @@ with st.sidebar:
     except Exception:
         default_key = os.environ.get("GROQ_API_KEY", "")
 
-    llm_api_key_override = st.text_input(
+    llm_api_key_override = st.text_input(   
         "🤖 Chave do Groq",
         value=default_key,
         type="password",
-        help="Obtenha grátis em https://console.groq.com/keys — só precisa "
-             "conta GitHub/Google, sem cartão. Modelo padrão: "
-             "llama-3.1-8b-instant.",
+        help="Obtenha em https://console.groq.com/keys — "
+             "Modelo padrão: llama-3.1-8b-instant."  
     )
     if not llm_api_key_override:
         st.info(
             "💡 Cole sua chave do Groq acima. "
-            "Grátis em https://console.groq.com/keys"
+            "Obtenha em https://console.groq.com/keys"
         )
 
     # Rotas sempre seguem as ruas reais via OSRM (Open Source Routing Machine).

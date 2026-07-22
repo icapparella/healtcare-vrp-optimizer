@@ -7,6 +7,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+import pytest
+
 from src.data import make_real_depot, make_real_sp_points, make_synthetic_fleet
 from src.llm.client import LLMClient, LLMConfig
 from src.vrp.fitness import FitnessConfig
@@ -230,6 +232,111 @@ def test_groq_rate_limit_retries_then_succeeds():
         assert attempts["n"] == 2
     finally:
         urllib.request.urlopen = original
+
+
+def test_unknown_provider_falls_back_to_template():
+    """Provider desconhecido não deve quebrar — cai para 'template' com aviso."""
+    c = LLMClient(LLMConfig(provider="bogus"))
+    assert c.effective_provider == "template"
+
+
+def test_groq_empty_choices_returns_empty_string():
+    """Resposta sem 'choices' não deve quebrar — devolve string vazia."""
+    import urllib.request
+
+    def fake_urlopen(req, timeout=None):
+        class FakeResp:
+            def __enter__(self): return self
+            def __exit__(self, *a): pass
+            def read(self):
+                return json.dumps({"choices": []}).encode()
+        return FakeResp()
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        c = LLMClient(LLMConfig(provider="groq", api_key="gsk_test"))
+        assert c.generate("s", "u") == ""
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_groq_rate_limit_exhausts_retries_raises():
+    """429 persistente em todas as tentativas deve virar RuntimeError claro."""
+    import io
+    import urllib.error
+    import urllib.request
+
+    def fake_urlopen(req, timeout=None):
+        body = json.dumps({
+            "error": {"message": "Rate limit reached. Please try again in 0.01s."}
+        }).encode()
+        raise urllib.error.HTTPError(
+            url=req.full_url, code=429, msg="Too Many Requests",
+            hdrs=None, fp=io.BytesIO(body),
+        )
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        c = LLMClient(LLMConfig(provider="groq", api_key="gsk_test"))
+        with pytest.raises(RuntimeError, match="limite de tokens"):
+            c.generate("s", "u")
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_groq_non_429_http_error_raises_with_body():
+    """Erro HTTP que não é 429 (ex.: 500) propaga sem retry."""
+    import io
+    import urllib.error
+    import urllib.request
+
+    def fake_urlopen(req, timeout=None):
+        raise urllib.error.HTTPError(
+            url=req.full_url, code=500, msg="Internal Server Error",
+            hdrs=None, fp=io.BytesIO(b"server exploded"),
+        )
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        c = LLMClient(LLMConfig(provider="groq", api_key="gsk_test"))
+        with pytest.raises(RuntimeError, match="500"):
+            c.generate("s", "u")
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_groq_generic_network_exception_wrapped():
+    """Exceção de rede genérica (ex.: DNS/OSError) vira RuntimeError com contexto."""
+    import urllib.request
+
+    def fake_urlopen(req, timeout=None):
+        raise OSError("network unreachable")
+
+    original = urllib.request.urlopen
+    urllib.request.urlopen = fake_urlopen
+    try:
+        c = LLMClient(LLMConfig(provider="groq", api_key="gsk_test"))
+        with pytest.raises(RuntimeError, match="Falha ao chamar Groq"):
+            c.generate("s", "u")
+    finally:
+        urllib.request.urlopen = original
+
+
+def test_llm_client_logs_calls_to_jsonl(tmp_path):
+    """Com log_path configurado, cada chamada vira uma linha JSONL persistida."""
+    log_path = tmp_path / "llm_calls.jsonl"
+    c = LLMClient(LLMConfig(provider="template", log_path=log_path))
+    c.generate("Gere um relatório de eficiência", '```json\n{"metrics": {}}\n```')
+
+    assert log_path.exists()
+    lines = log_path.read_text(encoding="utf-8").strip().splitlines()
+    assert len(lines) == 1
+    record = json.loads(lines[0])
+    assert record["provider"] == "template"
+    assert "timestamp" in record and "response" in record
 
 
 # ---------- Plotly map ----------

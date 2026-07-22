@@ -135,3 +135,31 @@ def test_fitness_reports_separate_tw_scores():
     # A soma das duas é o valor antigo time_window_score (retrocompat.)
     assert abs((m["time_window_late_score"] + m["time_window_early_score"])
                - m["time_window_score"]) < 1e-6
+
+
+# ----- Baseline Priority-First ---------------------------------------------
+
+
+def test_priority_first_solution_orders_by_priority_and_splits_evenly():
+    """priority_first_solution ordena por prioridade e distribui em fatias iguais."""
+    from src.vrp.baselines import priority_first_solution
+
+    points = make_synthetic_points(12, seed=7)
+    fleet = make_synthetic_fleet()
+
+    sol = priority_first_solution(points, fleet)
+
+    # Todos os pontos foram distribuídos, sem repetição
+    all_ids = [pid for route in sol.routes for pid in route.point_ids]
+    assert sorted(all_ids) == sorted(p.id for p in points)
+
+    # Uma rota por veículo, mesmo que fique vazia
+    assert len(sol.routes) == len(fleet)
+
+    # O primeiro ponto de cada rota nunca tem prioridade menor que o último
+    pbid = {p.id: p for p in points}
+    for route in sol.routes:
+        if len(route.point_ids) >= 2:
+            first_w = pbid[route.point_ids[0]].attention_type.priority_weight
+            last_w = pbid[route.point_ids[-1]].attention_type.priority_weight
+            assert first_w >= last_w

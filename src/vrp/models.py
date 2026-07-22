@@ -104,8 +104,8 @@ class DeliveryPoint:
     demand: int = 1
     service_time_min: float = 15.0
     time_window: Optional[TimeWindow] = None
-    safe_hours: Optional[Tuple[int, int]] = None  # (hora_inicio, hora_fim) — domiciliar
-    address: Optional[str] = None                 # endereço operacional (cenário real)
+    safe_hours: Optional[Tuple[int, int]] = None  
+    address: Optional[str] = None                 
 
 
 @dataclass(frozen=True)

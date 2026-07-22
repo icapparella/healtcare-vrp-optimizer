@@ -3,7 +3,7 @@
 Sistema de **Vehicle Routing Problem (VRP)** que usa **Algoritmo Genético** para roteirizar uma frota heterogênea de veículos entre pontos de atendimento à saúde da mulher (emergência obstétrica, violência doméstica, medicamentos hormonais, pós-parto, insumos), respeitando prioridade, capacidade, autonomia, janelas de tempo e compatibilidade veículo-tipo. Integra uma **LLM** (Groq/Llama) para gerar manual operacional, roteiro de motorista, relatório de eficiência e Q&A sobre a rota.
 
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red.svg) ![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen.svg) ![License](https://img.shields.io/badge/license-academic-lightgrey.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![Streamlit](https://img.shields.io/badge/streamlit-1.28%2B-red.svg) ![Tests](https://img.shields.io/badge/tests-87%20passing-brightgreen.svg) ![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen.svg) ![License](https://img.shields.io/badge/license-academic-lightgrey.svg)
 
 ---
 

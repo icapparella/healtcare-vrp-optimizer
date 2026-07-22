@@ -1,6 +1,5 @@
 """Testes da função de fitness — núcleo do GA."""
 
-import pytest
 
 from src.vrp.fitness import FitnessConfig, evaluate_solution
 from src.vrp.models import (

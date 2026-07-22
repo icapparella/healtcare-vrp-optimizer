@@ -21,7 +21,6 @@ from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
 from .models import (
-    AttentionType,
     DeliveryPoint,
     Route,
     Vehicle,
@@ -149,12 +148,6 @@ def evaluate_route(
         delay = max(0.0, current_time - deadline)
         priority_delay_score += delay * pt.attention_type.priority_weight
 
-        # Incentivo à paralelização: penaliza levemente o tempo TOTAL desde o
-        # início do turno até o atendimento, mesmo quando dentro do prazo.
-        # Isso faz o GA preferir distribuir emergências entre múltiplas motos
-        # (atendendo 3 em paralelo em 15 min) em vez de sequenciar em uma só
-        # (atendendo em 15/30/45 min). Ponderado pela prioridade — emergências
-        # concentram o efeito, insumos regulares quase não influenciam.
         elapsed = max(0.0, current_time - config.shift_start_min)
         priority_delay_score += (
             elapsed

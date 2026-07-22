@@ -18,10 +18,10 @@ hormonal, 1 veículo padrão pro resto.
 from __future__ import annotations
 
 import random
-from typing import List, Optional, Tuple
+from typing import List, Tuple
 
 from ..vrp.models import AttentionType, DeliveryPoint, TimeWindow, Vehicle
-from .sp_real_locations import SP_LOCATIONS, SpLocation, get_default_depot
+from .sp_real_locations import SP_LOCATIONS, get_default_depot
 
 
 # Depósito: Hospital Pérola Byington (aprox), centro de SP

@@ -2,7 +2,6 @@
 
 import random
 
-import pytest
 
 from src.vrp.genome import (
     Genome,
