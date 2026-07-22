@@ -7,7 +7,9 @@ atendimento; valores negativos marcam a troca de veículo.
 Exemplo, 8 pontos (IDs 0..7) e 3 veículos:
 
     [3, 1, 5, -1, 0, 7, -2, 2, 4, 6]
-      \-- veículo 0 --/  \-veíc 1-/  \-- veículo 2 --/
+    veículo 0 -> pontos 3, 1, 5  
+    veículo 1 -> pontos 0, 7     
+    veículo 2 -> pontos 2, 4, 6  
 
 No fundo é uma permutação de TSP com uns marcadores extras, o que deixa
 reaproveitar o Order Crossover quase sem adaptação e não fixa quantos
